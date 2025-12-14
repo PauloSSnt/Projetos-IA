@@ -1,0 +1,223 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Variáveis de cores (modo claro) */
+:root {
+  --bg-color: #ffeef8;       /* rosa bem clarinho */
+  --card-bg: #fffdf5;        /* quase branco com toque amarelo */
+  --primary: #ff9ecb;        /* rosa pastel */
+  --secondary: #ffe27a;      /* amarelo pastel */
+  --text-color: #432c4a;     /* roxo escuro suave */
+  --muted-text: #7e5a87;
+  --button-yes: #ff9ecb;
+  --button-no: #ffd3b6;
+  --shadow-color: rgba(255, 158, 203, 0.55);
+}
+
+/* Variáveis de cores (modo escuro) */
+body.dark {
+  --bg-color: #1f1a24;
+  --card-bg: #2b2435;
+  --primary: #ff9ecb;
+  --secondary: #ffe27a;
+  --text-color: #330d49;
+  --muted-text: #7f5a8f;
+  --button-yes: #ff9ecb;
+  --button-no: #ffb39b;
+  --shadow-color: rgba(0, 0, 0, 0.6);
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #fff9f9 0%, var(--bg-color) 45%, var(--bg-color) 100%);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Botão de tema */
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+}
+
+#themeButton {
+  border: none;
+  background: var(--card-bg);
+  color: var(--text-color);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background 0.3s, transform 0.15s, box-shadow 0.3s, color 0.3s;
+}
+
+#themeButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px var(--shadow-color);
+}
+
+/* Container principal */
+.container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 1.5rem 3rem;
+}
+
+/* Cartão central */
+.card {
+  background: linear-gradient(145deg, var(--card-bg), #ffe9f4 40%, #fff5cf 100%);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 18px 40px var(--shadow-color);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Enfeites de fundo */
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.32;
+  filter: blur(2px);
+}
+
+.card::before {
+  width: 140px;
+  height: 140px;
+  background: var(--primary);
+  top: -40px;
+  left: -30px;
+}
+
+.card::after {
+  width: 180px;
+  height: 180px;
+  background: var(--secondary);
+  bottom: -60px;
+  right: -40px;
+}
+
+.card h1 {
+  font-size: 1.9rem;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.intro {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--muted-text);
+  margin-bottom: 1.8rem;
+  position: relative;
+  z-index: 1;
+}
+
+.question {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1.8rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Botões */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  cursor: pointer;
+  min-width: 100px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.3s ease, color 0.3s ease;
+  box-shadow: 0 8px 18px var(--shadow-color);
+}
+
+.btn.yes {
+  background: var(--button-yes);
+  color: #432c4a;
+  font-weight: 700;
+}
+
+.btn.no {
+  background: var(--button-no);
+  color: #432c4a;
+}
+
+/* Efeito hover */
+.btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 22px var(--shadow-color);
+}
+
+/* Mensagem de resposta */
+.message {
+  font-size: 1rem;
+  min-height: 1.5rem;
+  color: var(--text-color);
+  margin-top: 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Rodapé */
+.footer {
+  text-align: center;
+  padding: 0.8rem 1rem 1.2rem;
+  font-size: 0.8rem;
+  color: var(--muted-text);
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+  .card {
+    padding: 2rem 1.4rem;
+    border-radius: 20px;
+  }
+
+  .card h1 {
+    font-size: 1.6rem;
+  }
+
+  .question {
+    font-size: 1.25rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .theme-toggle {
+    top: 0.7rem;
+    right: 0.7rem;
+  }
+}
